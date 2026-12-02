@@ -5,37 +5,37 @@
 @import url("file:///etc/xdg/swaync/style.css");
 
 :root {
-  --cc-bg: rgba(18, 19, 24, 0.92);
-  --noti-border-color: #46464f;
-  --noti-bg: 31, 31, 37;
+  --cc-bg: rgba(14, 20, 21, 0.92);
+  --noti-border-color: #3f4949;
+  --noti-bg: 26, 33, 33;
   --noti-bg-alpha: 0.95;
-  --noti-bg-darker: #1b1b21;
-  --noti-bg-hover: #29292f;
-  --noti-bg-focus: #34343a;
-  --noti-close-bg: #34343a;
-  --noti-close-bg-hover: #46464f;
-  --text-color: #e4e1e9;
-  --text-color-disabled: #90909a;
-  --bg-selected: #bbc3ff;
+  --noti-bg-darker: #161d1d;
+  --noti-bg-hover: #252b2b;
+  --noti-bg-focus: #303636;
+  --noti-close-bg: #303636;
+  --noti-close-bg-hover: #3f4949;
+  --text-color: #dde4e4;
+  --text-color-disabled: #899393;
+  --bg-selected: #80d4d9;
   --border-radius: 10px;
 }
 
 /* Same values for swaync's older @define-color fallbacks */
-@define-color cc-bg rgba(18, 19, 24, 0.92);
-@define-color noti-border-color #46464f;
-@define-color noti-bg rgba(31, 31, 37, 0.95);
-@define-color noti-bg-opaque #1f1f25;
-@define-color noti-bg-darker #1b1b21;
-@define-color noti-bg-hover #29292f;
-@define-color noti-bg-hover-opaque #29292f;
-@define-color noti-bg-focus #34343a;
-@define-color noti-close-bg #34343a;
-@define-color noti-close-bg-hover #46464f;
-@define-color text-color #e4e1e9;
-@define-color text-color-disabled #90909a;
-@define-color bg-selected #bbc3ff;
+@define-color cc-bg rgba(14, 20, 21, 0.92);
+@define-color noti-border-color #3f4949;
+@define-color noti-bg rgba(26, 33, 33, 0.95);
+@define-color noti-bg-opaque #1a2121;
+@define-color noti-bg-darker #161d1d;
+@define-color noti-bg-hover #252b2b;
+@define-color noti-bg-hover-opaque #252b2b;
+@define-color noti-bg-focus #303636;
+@define-color noti-close-bg #303636;
+@define-color noti-close-bg-hover #3f4949;
+@define-color text-color #dde4e4;
+@define-color text-color-disabled #899393;
+@define-color bg-selected #80d4d9;
 
 /* Accent edge on each popup so new notifications stand out */
 .notification-row .notification-background .notification {
-  border-left: 3px solid #bbc3ff;
+  border-left: 3px solid #80d4d9;
 }

@@ -11,6 +11,7 @@
 .config/swaync
 .config/rofi
 .config/alacritty
+.zshrc
 
 # ---------- theme generator (colors from the wallpaper) ----------
 .config/matugen

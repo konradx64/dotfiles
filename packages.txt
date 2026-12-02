@@ -1,4 +1,6 @@
 aarch64-linux-gnu-gcc
+adobe-source-sans-fonts
+adobe-source-serif-fonts
 alacritty
 alsa-utils
 amd-ucode
@@ -15,6 +17,7 @@ avr-libc
 avrdude
 base
 base-devel
+bat
 bind
 binwalk
 bleachbit
@@ -50,6 +53,7 @@ emscripten
 ethtool
 ex-vi-compat
 expac
+eza
 fd
 ffmpegthumbs
 filezilla
@@ -59,8 +63,10 @@ flameshot
 flatpak
 flatpak-kcm
 foliate
+fzf
 gamemode
 gamescope
+ghidra
 gimp
 git
 github-cli
@@ -225,6 +231,7 @@ qt5-wayland
 rclone
 renderdoc
 restic
+rizin
 rocm-opencl-runtime
 rocminfo
 rofi
@@ -252,6 +259,8 @@ telegram-desktop
 tesseract
 tesseract-data-eng
 testdisk
+texlive-langgerman
+texlive-luatex
 thunderbird
 tigervnc
 tmux
@@ -296,4 +305,9 @@ xorg-xinit
 yt-dlp
 zed
 zip
+zoxide
 zram-generator
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting
