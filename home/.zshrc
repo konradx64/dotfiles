@@ -78,6 +78,12 @@ export BAT_THEME=ansi FZF_DEFAULT_OPTS='--color=16 --layout=reverse --height=40%
 (( $+commands[eza] )) && alias ls='eza --icons=auto --group-directories-first' ll='ls -l --git' la='ll -a' tree='ls --tree'
 (( $+commands[bat] )) && alias cat='bat --paging=never'
 
+# Begrüßung beim Öffnen von Alacritty, einmal (nicht in verschachtelten Shells)
+if (( $+commands[fastfetch] )) && [[ -o interactive && $TERM == alacritty && -z $FASTFETCH_SHOWN ]]; then
+  export FASTFETCH_SHOWN=1
+  fastfetch; _prompt_gap=$'\n'   # Leerzeile vor dem ersten Prompt
+fi
+
 # Plugins (syntax-highlighting muss zuletzt kommen)
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

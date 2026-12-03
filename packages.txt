@@ -54,6 +54,7 @@ ethtool
 ex-vi-compat
 expac
 eza
+fastfetch
 fd
 ffmpegthumbs
 filezilla

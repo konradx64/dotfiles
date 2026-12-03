@@ -25,25 +25,25 @@ configuration {
 }
 
 window {
-    width:            620px;
+    width:            640px;
     location:         center;
-    background-color: @bg;
-    border:           2px;
-    border-color:     @accent;
-    border-radius:    16px;
-    padding:          18px;
+    background-color: @bg;        /* semi-transparent; Hyprland's "rofi-blur" layer rule frosts it */
+    border:           1px;
+    border-color:     @accent-line;
+    border-radius:    20px;
+    padding:          20px;
 }
 
 mainbox {
-    spacing:  14px;
+    spacing:  16px;
     children: [ inputbar, listview ];
 }
 
 /* Search bar */
 inputbar {
     background-color: @bg-alt;
-    border-radius:    12px;
-    padding:          10px 14px;
+    border-radius:    14px;
+    padding:          12px 16px;
     spacing:          12px;
     text-color:       @fg;
     children:         [ icon-search, entry ];
@@ -61,6 +61,7 @@ entry {
     placeholder-color: @muted;
     vertical-align:    0.5;
     cursor:            text;
+    font:              "Noto Sans Medium 14";
 }
 
 /* App list */
@@ -70,13 +71,16 @@ listview {
     spacing:      4px;
     fixed-height: true;
     scrollbar:    false;
+    border:       0px;          /* rofi's default theme draws a dashed line above the list */
     cycle:        true;
 }
 
 element {
-    padding:       9px 12px;
+    padding:       10px 14px;
     spacing:       14px;
-    border-radius: 10px;
+    border:        1px;
+    border-color:  transparent;   /* same size as the selected border, so rows don't jump */
+    border-radius: 12px;
     cursor:        pointer;
 }
 element normal.normal,
@@ -88,11 +92,12 @@ element alternate.active {
 }
 element selected.normal,
 element selected.active {
-    background-color: @accent;
-    text-color:       @on-accent;
+    background-color: @accent-soft;
+    border-color:     @accent-line;
+    text-color:       @fg;
 }
 element-icon {
-    size:           30px;
+    size:           32px;
     vertical-align: 0.5;
     cursor:         inherit;
 }

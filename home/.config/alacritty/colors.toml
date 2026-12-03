@@ -4,33 +4,33 @@
 # (see [config.custom_colors] in ~/.config/matugen/config.toml).
 
 [colors.primary]
-background = "#0e1415"
-foreground = "#dde4e4"
+background = "#121318"
+foreground = "#e2e2e9"
 
 [colors.cursor]
-text   = "#003739"
-cursor = "#80d4d9"
+text   = "#132f60"
+cursor = "#afc6ff"
 
 [colors.selection]
-text       = "#9cf0f5"
-background = "#004f53"
+text       = "#d9e2ff"
+background = "#2d4678"
 
 [colors.normal]
-black   = "#303636"
+black   = "#33353a"
 red     = "#ffb1c7"
 green   = "#9bd4a1"
-yellow  = "#dbc66e"
-blue    = "#8dcff2"
+yellow  = "#faba72"
+blue    = "#a4c9fe"
 magenta = "#d8bafa"
-cyan    = "#80d4dc"
-white   = "#bec8c9"
+cyan    = "#87d1eb"
+white   = "#c5c6d0"
 
 [colors.bright]
-black   = "#899393"
+black   = "#8f9099"
 red     = "#ffd9e2"
 green   = "#b6f1bb"
-yellow  = "#f8e287"
-blue    = "#c1e8ff"
+yellow  = "#ffddba"
+blue    = "#d3e3ff"
 magenta = "#eedbff"
-cyan    = "#9df0f8"
-white   = "#dde4e4"
+cyan    = "#b6ebff"
+white   = "#e2e2e9"

@@ -72,6 +72,7 @@ hl.workspace_rule({ workspace = "name:side", monitor = sideMonitor, default = tr
 -- Set programs that you use
 local terminal = "alacritty"
 local fileManager = "dolphin"
+local browser     = "firefox"
 local menu        = "pkill -x rofi || rofi -show drun"  -- pressing the key again closes it
 
 
@@ -186,7 +187,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 14,   -- matches Waybar's islands and the swaync popups
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -236,9 +237,9 @@ hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 3,    bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 3,    bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 3,    bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
@@ -368,6 +369,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal),    { description = "T
 hl.bind(mainMod .. " + Space",  hl.dsp.exec_cmd(menu),        { description = "App launcher" })
 hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu),        { description = "App launcher" })
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileManager), { description = "File manager" })
+hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(browser),     { description = "Browser" })
 hl.bind(mainMod .. " + N",      hl.dsp.exec_cmd("swaync-client -t -sw"), { description = "Notification center" })
 hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd("~/.local/bin/wallpaper-picker"), { description = "Wallpaper picker" })
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("systemctl --user restart waybar.service"), { description = "Restart Waybar" })
@@ -503,6 +505,26 @@ hl.layer_rule({
 
     blur         = true,
     ignore_alpha = 0.1,   -- don't blur fully transparent pixels
+})
+
+-- Frosted glass behind the rofi launcher (its background is 80% opaque, see ~/.config/rofi/colors.rasi),
+-- and it grows in from 90% size instead of only fading
+hl.layer_rule({
+    name  = "rofi-glass",
+    match = { namespace = "^rofi$" },
+
+    blur         = true,
+    ignore_alpha = 0.1,
+    animation    = "popin 90%",
+})
+
+-- Frosted glass behind notifications + the SUPER+N card (80% opaque, see the swaync matugen template)
+hl.layer_rule({
+    name  = "swaync-blur",
+    match = { namespace = "^swaync-(control-center|notification-window)$" },
+
+    blur         = true,
+    ignore_alpha = 0.5,   -- blur the cards, not their faint drop shadow
 })
 
 -- Small tool windows open floating + centered instead of being tiled
